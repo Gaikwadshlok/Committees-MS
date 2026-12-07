@@ -295,3 +295,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Happy Coding! 🚀**
 
 Set DB_PASSWORD and JWT_SECRET in the process environment before launching. Use a randomly generated JWT signing secret of at least 32 bytes.
+
+## Contributors
+
+- OpenAI Codex contributed the repository credential cleanup.
