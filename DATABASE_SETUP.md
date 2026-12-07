@@ -38,7 +38,8 @@ psql -U postgres -h localhost
 CREATE DATABASE committees_db;
 
 # Create a user (optional - you can use postgres user)
-CREATE USER committees_admin WITH PASSWORD 'your_password';
+CREATE USER committees_admin;
+\password committees_admin
 
 # Grant privileges
 GRANT ALL PRIVILEGES ON DATABASE committees_db TO committees_admin;
@@ -99,16 +100,6 @@ You should see these tables:
 - task
 - users
 
-### Check Sample Data:
-```sql
--- Verify sample data was inserted
-SELECT * FROM login;
-SELECT * FROM users;
-SELECT * FROM committee;
-SELECT * FROM events;
-SELECT * FROM task;
-```
-
 ## Step 5: Update Application Configuration
 
 The application.properties has been updated to use PostgreSQL. Make sure to update the credentials if different:
@@ -117,7 +108,7 @@ The application.properties has been updated to use PostgreSQL. Make sure to upda
 # In src/main/resources/application.properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/committees_db
 spring.datasource.username=postgres
-spring.datasource.password=your_actual_password
+spring.datasource.password=${DB_PASSWORD}
 ```
 
 ## Step 6: Test the Application
@@ -130,7 +121,7 @@ cd "c:\Programming_lang\FSD\Committees-MS"
 
 2. The application should start and connect to PostgreSQL
 3. Access Swagger UI: http://localhost:8080/swagger-ui/index.html
-4. Test the APIs with the sample data
+4. Create a local test record and verify it through the API
 
 ## Troubleshooting
 
@@ -147,7 +138,7 @@ cd "c:\Programming_lang\FSD\Committees-MS"
 2. **Check port and credentials:**
    - Default port: 5432
    - Default user: postgres
-   - Password: what you set during installation
+   - Password: Use the password set for the database role.
 
 3. **Firewall issues:**
    - Ensure port 5432 is open
@@ -184,7 +175,7 @@ GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO postgres;
 - ✅ Indexes for performance
 - ✅ Auto-updating timestamps
 - ✅ Data validation constraints
-- ✅ Sample data for testing
+- ✅ Schema without seeded credentials
 - ✅ Cascade delete operations
 - ✅ Unique constraints to prevent duplicates
 
@@ -195,3 +186,5 @@ GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO postgres;
 4. Update your REST APIs to handle the new data structure
 
 Your database is now ready for a full-featured committee management system! 🎉
+
+Set DB_PASSWORD and JWT_SECRET in the process environment before launching. Use a randomly generated JWT signing secret of at least 32 bytes.

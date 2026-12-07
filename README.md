@@ -67,7 +67,7 @@ cd Committees-MS
    Edit `src/main/resources/application.properties`:
    ```properties
    spring.datasource.username=your_username
-   spring.datasource.password=your_password
+   spring.datasource.password=${DB_PASSWORD}
    ```
 
 ### 3. Build the Application
@@ -110,7 +110,7 @@ Once the application is running, access the interactive API documentation:
    POST /api/auth/register
    {
      "email": "admin@example.com",
-     "password": "password123",
+     "password": "<your account password>",
      "role": "ADMIN",
      "name": "Administrator"
    }
@@ -121,7 +121,7 @@ Once the application is running, access the interactive API documentation:
    POST /api/auth/login
    {
      "email": "admin@example.com",
-     "password": "password123"
+     "password": "<your account password>"
    }
    ```
 
@@ -222,10 +222,10 @@ server.port=8080
 # Database Configuration
 spring.datasource.url=jdbc:postgresql://localhost:5432/committees_db
 spring.datasource.username=postgres
-spring.datasource.password=your_password
+spring.datasource.password=${DB_PASSWORD}
 
 # JWT Configuration
-jwt.secret=your_secret_key
+jwt.secret=${JWT_SECRET}
 jwt.expiration=86400000
 
 # Swagger Configuration
@@ -272,7 +272,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Shlok Gaikwad**
 - GitHub: [@Gaikwadshlok](https://github.com/Gaikwadshlok)
-- Email: support@committees.edu
 
 ## 🙏 Acknowledgments
 
@@ -294,3 +293,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 **Happy Coding! 🚀**
+
+Set DB_PASSWORD and JWT_SECRET in the process environment before launching. Use a randomly generated JWT signing secret of at least 32 bytes.

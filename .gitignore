@@ -31,3 +31,17 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Private local configuration, keys and database files
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.jks
+*.key
+*.mv.db
+*.trace.db
+application-local.properties
+application-local.yml
+application-local.yaml

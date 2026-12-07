@@ -176,34 +176,6 @@ CREATE TRIGGER update_announcements_updated_at BEFORE UPDATE ON Announcements FO
 CREATE TRIGGER update_events_updated_at BEFORE UPDATE ON Events FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE TRIGGER update_task_updated_at BEFORE UPDATE ON Task FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
--- Insert sample data for testing
-INSERT INTO Login (Email, Password, Role) VALUES 
-('admin@university.edu', '$2a$10$DemoHashedPassword123', 'ADMIN'),
-('john.doe@university.edu', '$2a$10$DemoHashedPassword456', 'FACULTY'),
-('jane.smith@university.edu', '$2a$10$DemoHashedPassword789', 'STUDENT'),
-('mike.wilson@university.edu', '$2a$10$DemoHashedPasswordABC', 'STUDENT');
-
-INSERT INTO Users (Login_id, Name) VALUES 
-(1, 'System Administrator'),
-(2, 'Dr. John Doe'),
-(3, 'Jane Smith'),
-(4, 'Mike Wilson');
-
-INSERT INTO Committee (Committee_name, Login_id, Faculty_incharge_name, Faculty_position, Committee_info) VALUES 
-('Academic Excellence Committee', 2, 'Dr. John Doe', 'Professor', 'Committee focused on improving academic standards and student performance'),
-('Cultural Committee', 2, 'Dr. John Doe', 'Professor', 'Organizing cultural events and activities for students'),
-('Sports Committee', 2, 'Dr. John Doe', 'Professor', 'Managing sports activities and competitions');
-
-INSERT INTO Events (Event_name, Event_date, Event_hrs, Venue, Committee_id) VALUES 
-('Annual Tech Symposium', '2025-11-15', '9:00 AM - 5:00 PM', 'Main Auditorium', 1),
-('Cultural Fest 2025', '2025-12-20', '6:00 PM - 11:00 PM', 'Campus Ground', 2),
-('Inter-College Cricket Tournament', '2025-11-25', '8:00 AM - 6:00 PM', 'Sports Complex', 3);
-
-INSERT INTO Task (title, status, due_date, committee_id, assigned_to_user_id) VALUES 
-('Prepare symposium agenda', 'IN_PROGRESS', '2025-11-10', 1, 3),
-('Book venue for cultural fest', 'PENDING', '2025-11-30', 2, 4),
-('Arrange cricket equipment', 'COMPLETED', '2025-11-20', 3, 3);
-
 -- Display table information
 SELECT 'Database schema created successfully!' as status;
 
